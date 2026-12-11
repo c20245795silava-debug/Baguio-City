@@ -817,17 +817,6 @@ textarea {
   font-size: 13px;
 }
 
-.contact-section__stamp {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: .7rem 1rem;
-  border: 1px solid var(--line);
-  color: var(--crimson);
-  font: 600 9px/1.5 var(--font-sans);
-  letter-spacing: .13em;
-  transform: rotate(-5deg);
-}
-
 .contact-form {
   display: grid;
   gap: 1.15rem;
