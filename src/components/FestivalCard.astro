@@ -1,0 +1,25 @@
+---
+interface Festival {
+  name: string;
+  season: string;
+  description: string;
+  detail: string;
+}
+
+interface Props {
+  festival: Festival;
+  index: number;
+}
+
+const { festival, index } = Astro.props;
+---
+
+<article class="festival-card reveal">
+  <span class="festival-card__index">0{index}</span>
+  <div>
+    <p class="eyebrow">{festival.season}</p>
+    <h3>{festival.name}</h3>
+    <p>{festival.description}</p>
+    <span class="festival-card__detail">{festival.detail}</span>
+  </div>
+</article>

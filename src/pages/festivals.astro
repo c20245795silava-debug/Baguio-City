@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/festivals';
+---
+
+<BaseLayout title="Festivals & Cultural Calendar — Baguio Fieldnotes" description="Find seasonal festivals and cultural events in Baguio City and Benguet, with respectful travel tips.">
+  <PageHeader eyebrow="Festivals & cultural calendar" title="Gather, celebrate, belong." copy="Baguio’s calendar moves with flowers, community gatherings, art, and faith. Festival dates and programs can change—confirm details before travelling." image="/images/panagbenga-2024.jpg" imageAlt="Flower-themed dancers at Panagbenga 2024 in Baguio City" />
+  <section class="catalog-section festival-list">
+    <div class="catalog-intro"><p class="eyebrow">Across the seasons</p><p>Celebrations are living expressions of community. Join with care and let local organizers guide your visit.</p></div>
+    <div class="festival-list__items">
+      {festivals.map((festival, index) => <FestivalCard festival={festival} index={index + 1} />)}
+    </div>
+  </section>
+  <section class="etiquette-section">
+    <div class="etiquette-section__heading"><p class="eyebrow">Travel with care</p><h2>Good guests<br /><em>listen first.</em></h2></div>
+    <div class="etiquette-list">
+      <article><span>01</span><div><h3>Ask before taking photographs</h3><p>People, ceremonies, and cultural objects deserve consent. Follow guidance from hosts and event organizers.</p></div></article>
+      <article><span>02</span><div><h3>Respect community protocols</h3><p>Not every gathering is a performance for visitors. Observe quietly, and follow local instructions.</p></div></article>
+      <article><span>03</span><div><h3>Leave places as you found them</h3><p>Use bins, carry reusable essentials, and stay on marked paths in parks and mountain areas.</p></div></article>
+      <article><span>04</span><div><h3>Plan for changing conditions</h3><p>Confirm schedules, roads, and weather updates through official local channels before setting out.</p></div></article>
+    </div>
+  </section>
+</BaseLayout>

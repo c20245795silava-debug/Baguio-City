@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Baguio Fieldnotes
+
+A cultural heritage and visitor guide to Baguio City, Benguet, built with Astro, Tailwind CSS 4, and GSAP.
+
+All site photography is about Baguio landmarks or the Panagbenga festival and is bundled locally in `public/images`. Photographer credits and license links are listed in the site footer.
+
+## Run locally
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The site includes the home, landmarks, festivals, and visitor guide pages. The color theme preference is saved in local storage, and the motion effects respect reduced-motion settings.
 
-## 🚀 Project Structure
+## Resend contact form
 
-Inside of your Astro project, you'll see the following folders and files:
+The inquiry form posts to the server-only `/api/contact` route. The endpoint validates form fields, checks a honeypot, and sends messages through Resend. Copy `.env.example` to `.env` and set:
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+RESEND_API_KEY=your_resend_api_key
+CONTACT_TO_EMAIL=the_email_used_to_sign_up_for_resend@example.com
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Never commit `.env` or expose the Resend key to browser code. Add the same variables in the Vercel project’s Environment Variables settings and redeploy. Resend’s test sender `onboarding@resend.dev` only delivers to the email address registered with Resend.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Build
 
-Any static assets, like images, can be placed in the `public/` directory.
+```sh
+npm run build
+```
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The Vercel adapter enables the server route. Test locally with `npm run dev`; use `npm run build` to validate production output.

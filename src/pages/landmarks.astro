@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/landmarks';
+---
+
+<BaseLayout title="Heritage & Landmarks — Baguio Fieldnotes" description="Explore six heritage sites, creative spaces, and mountain views in Baguio City.">
+  <PageHeader eyebrow="Heritage & landmarks" title="A city read in layers." copy="From a beloved public park to artists’ spaces and mountain overlooks, explore places that tell different parts of Baguio’s story." image="/images/tam-awan-village.jpg" imageAlt="The path through Tam-awan Village in Baguio City" />
+  <section class="catalog-section">
+    <div class="catalog-intro"><p class="eyebrow">Six places to begin</p><p>These are shared places with their own histories and communities. Visit thoughtfully, and check ahead for current hours or access.</p></div>
+    <div class="card-grid card-grid--three">
+      {landmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index + 1} />)}
+    </div>
+  </section>
+</BaseLayout>
