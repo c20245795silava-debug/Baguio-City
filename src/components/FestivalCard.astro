@@ -4,6 +4,8 @@ interface Festival {
   season: string;
   description: string;
   detail: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 interface Props {
@@ -15,6 +17,14 @@ const { festival, index } = Astro.props;
 ---
 
 <article class="festival-card reveal">
+  {festival.image && (
+    <img
+      class="festival-card__image"
+      src={festival.image}
+      alt={festival.imageAlt || festival.name}
+      loading="lazy"
+    />
+  )}
   <span class="festival-card__index">0{index}</span>
   <div>
     <p class="eyebrow">{festival.season}</p>

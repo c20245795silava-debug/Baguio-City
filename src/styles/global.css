@@ -571,6 +571,14 @@ textarea {
   font-size: 10px;
 }
 
+.festival-card__image {
+  grid-column: 1 / -1;
+  height: 190px;
+  margin-bottom: .65rem;
+  object-fit: cover;
+  filter: saturate(.82);
+}
+
 .closing-cta {
   padding: clamp(5rem, 10vw, 9rem) 1.25rem;
   text-align: center;
