@@ -1,54 +1,116 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import LandmarkCard from '../components/LandmarkCard.astro';
-import FestivalCard from '../components/FestivalCard.astro';
-import { landmarks } from '../data/landmarks';
-import { festivals } from '../data/festivals';
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { landmarks } from "../data/landmarks";
+import { festivals } from "../data/festivals";
 
 const featuredLandmarks = landmarks.slice(0, 3);
 const featuredFestivals = festivals.slice(0, 2);
 ---
 
-<BaseLayout title="Baguio City — Summer Capital & Cordilleran Craft Guide" description="A thoughtful guide to the highland heritage, landmarks, and festivals of Baguio City, Benguet.">
+<BaseLayout
+  title="Baguio City — Summer Capital & Cordilleran Craft Guide"
+  description="A thoughtful guide to the highland heritage, landmarks, and festivals of Baguio City, Benguet."
+>
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__image" aria-hidden="true"></div>
     <div class="hero__content">
       <p class="eyebrow hero__eyebrow">Baguio City · Benguet · Philippines</p>
-      <h1 id="hero-title">Where the<br />highlands <em>hold</em><br />their stories.</h1>
-      <p class="hero__intro">A guide to Baguio’s living Cordilleran culture, pine-scented paths, and celebrations in the clouds.</p>
-      <a class="button button--light" href="/landmarks">Explore the city <span aria-hidden="true">↗</span></a>
+      <h1 id="hero-title">
+        The summer capital of the Philippines and their stories.
+      </h1>
+      <p class="hero__intro">
+        A guide to Baguio’s living Cordilleran culture, pine scented paths, and
+        celebrations in the clouds.
+      </p>
+      <a class="button button--light" href="/landmarks">
+        Explore the city <span aria-hidden="true">↗</span>
+      </a>
     </div>
-    <div class="hero__caption"><span>16°24' N · 120°36' E</span><span>Elevation 1,540 m</span></div>
-    <a class="hero__scroll" href="#welcome"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a>
+    <div class="hero__caption">
+      <span>The temperature is 16°24' N · 120°36' E</span>
+      <span>Elevation 1,540 m</span>
+    </div>
+    <a class="hero__scroll" href="#welcome">
+      <span>Scroll to discover</span>
+      <span aria-hidden="true">↓</span>
+    </a>
   </section>
 
-  <Section id="welcome" eyebrow="A city above the clouds" title="The mountains are part of the story." copy="Baguio is a highland city shaped by cool air, pine forests, and the many Indigenous communities of the Cordillera. Here, craft traditions and contemporary life meet in markets, studios, parks, and neighborhood festivals.">
+  <Section
+    id="welcome"
+    eyebrow="A city above the clouds"
+    title="The mountains are part of the story."
+    copy="Baguio is a highland city shaped by cool air, pine forests, and the many Indigenous communities of the Cordillera. Here, craft traditions and contemporary life meet in markets, studios, parks, and neighborhood festivals."
+  >
     <div class="overview-grid">
-      <div class="overview-note"><span class="overview-note__number">01</span><p>Come curious. Leave with a deeper sense of the people and place behind the view.</p></div>
-      <div class="overview-photo"><img src="/images/burnham-park.jpg" alt="Boat rides on Burnham Park lake in Baguio City" loading="lazy" /><span class="image-label">Burnham Park · Baguio</span></div>
+      <div class="overview-note">
+        <span class="overview-note__number">01</span>
+        <p>
+          Come curious. Leave with a deeper sense of the people and place behind
+          the view.
+        </p>
+      </div>
+      <div class="overview-photo">
+        <img
+          src="/images/burnham-park.jpg"
+          alt="Boat rides on Burnham Park lake in Baguio City"
+          loading="lazy"
+        />
+        <span class="image-label">Burnham Park · Baguio</span>
+      </div>
     </div>
   </Section>
 
-  <Section eyebrow="Places with a point of view" title="A few ways into Baguio." copy="Start with the familiar landmarks, then make time for the creative spaces and quiet corners between them.">
+  <Section
+    eyebrow="Places with a point of view"
+    title="A few ways into Baguio."
+    copy="Start with the familiar landmarks, then make time for the creative spaces and quiet corners between them."
+  >
     <div class="card-grid card-grid--three">
-      {featuredLandmarks.map((landmark, index) => <LandmarkCard landmark={landmark} index={index + 1} />)}
+      {featuredLandmarks.map((landmark, index) => (
+        <LandmarkCard landmark={landmark} index={index + 1} />
+      ))}
     </div>
-    <a class="text-link section-link" href="/landmarks">See all landmarks <span aria-hidden="true">↗</span></a>
+    <a class="text-link section-link" href="/landmarks">
+      See all landmarks <span aria-hidden="true">↗</span>
+    </a>
   </Section>
 
   <section class="festival-band">
-    <div class="festival-band__top"><p class="eyebrow">A calendar in bloom</p><a class="text-link text-link--light" href="/festivals">Explore the calendar <span aria-hidden="true">↗</span></a></div>
-    <h2>Culture moves<br />with the seasons.</h2>
+    <div class="festival-band__top">
+      <p class="eyebrow">A calendar in bloom</p>
+      <a class="text-link text-link--light" href="/festivals">
+        Explore the calendar <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <h2>
+      Culture moves
+      <br />
+      with the seasons.
+    </h2>
     <div class="festival-band__cards">
-      {featuredFestivals.map((festival, index) => <FestivalCard festival={festival} index={index + 1} />)}
+      {featuredFestivals.map((festival, index) => (
+        <FestivalCard festival={festival} index={index + 1} />
+      ))}
     </div>
   </section>
 
   <section class="closing-cta">
-    <p class="eyebrow">Make room for the unexpected</p>
-    <h2>Take the scenic<br /><em>way through.</em></h2>
-    <p>Practical details, respectful travel notes, and a place to ask the local tourism desk.</p>
-    <a class="button" href="/visit">Plan your visit <span aria-hidden="true">↗</span></a>
+    <p class="eyebrow">Make room for the unexpected journey</p>
+    <h2>
+      Take the scenic
+      <br />
+      <em>way through.</em>
+    </h2>
+    <p>
+      Practical details, respectful travel notes, and a place to ask the local
+      tourism desk.
+    </p>
+    <a class="button" href="/visit">
+      Plan your visit <span aria-hidden="true">↗</span>
+    </a>
   </section>
 </BaseLayout>

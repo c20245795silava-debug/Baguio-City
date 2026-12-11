@@ -1,53 +1,87 @@
 ---
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/landmarks', label: 'Landmarks' },
-  { href: '/festivals', label: 'Festivals' },
-  { href: '/visit', label: 'Visit' },
+  { href: "/", label: "Home" },
+  { href: "/landmarks", label: "Landmarks" },
+  { href: "/festivals", label: "Festivals" },
+  { href: "/visit", label: "Visit" },
 ];
 const currentPath = Astro.url.pathname;
 ---
 
 <header class="site-header">
-  <a class="brand" href="/" aria-label="Baguio Fieldnotes home">
-    <span class="brand__mark" aria-hidden="true">B</span>
-    <span class="brand__text">Baguio <small>Fieldnotes from the highlands</small></span>
+  <a class="brand" href="/" aria-label="Baguio City, Benguet home">
+    <span class="brand__mark" aria-hidden="true">
+      B
+    </span>
+    <span class="brand__text">Baguio City, Benguet</span>
   </a>
-  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
-    <span></span><span></span>
+  <button
+    class="menu-toggle"
+    type="button"
+    aria-expanded="false"
+    aria-controls="primary-navigation"
+    aria-label="Open navigation"
+  >
+    <span></span>
+    <span></span>
   </button>
   <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
-    {links.map((link) => <a href={link.href} aria-current={currentPath === link.href ? 'page' : undefined}>{link.label}</a>)}
+    {links.map((link) => (
+      <a
+        href={link.href}
+        aria-current={currentPath === link.href ? "page" : undefined}
+      >
+        {link.label}
+      </a>
+    ))}
   </nav>
-  <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle color theme">
-    <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+  <button
+    class="theme-toggle"
+    type="button"
+    aria-label="Switch to dark mode"
+    title="Toggle color theme"
+  >
+    <svg class="theme-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+    </svg>
   </button>
 </header>
 
 <script>
-  const menuToggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-  const navigation = document.querySelector<HTMLElement>('#primary-navigation');
-  const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+  const navigation = document.querySelector<HTMLElement>("#primary-navigation");
+  const themeToggle =
+    document.querySelector<HTMLButtonElement>(".theme-toggle");
 
   if (themeToggle) {
-    const isDark = document.documentElement.classList.contains('dark');
-    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    const isDark = document.documentElement.classList.contains("dark");
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode",
+    );
   }
 
-  menuToggle?.addEventListener('click', () => {
-    const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-    menuToggle.setAttribute('aria-expanded', String(!expanded));
-    menuToggle.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
-    navigation?.classList.toggle('is-open', !expanded);
+  menuToggle?.addEventListener("click", () => {
+    const expanded = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!expanded));
+    menuToggle.setAttribute(
+      "aria-label",
+      expanded ? "Open navigation" : "Close navigation",
+    );
+    navigation?.classList.toggle("is-open", !expanded);
   });
 
-  themeToggle?.addEventListener('click', () => {
-    const isDark = document.documentElement.classList.toggle('dark');
-    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+  themeToggle?.addEventListener("click", () => {
+    const isDark = document.documentElement.classList.toggle("dark");
+    themeToggle.setAttribute(
+      "aria-label",
+      isDark ? "Switch to light mode" : "Switch to dark mode",
+    );
     try {
-      localStorage.setItem('baguio-theme', isDark ? 'dark' : 'light');
+      localStorage.setItem("baguio-theme", isDark ? "dark" : "light");
     } catch (error) {
-      console.error('Unable to save the color theme preference.', error);
+      console.error("Unable to save the color theme preference.", error);
     }
   });
 </script>
