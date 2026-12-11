@@ -31,3 +31,4 @@ npm run build
 ```
 
 The Vercel adapter enables the server route. Test locally with `npm run dev`; use `npm run build` to validate production output.
+# Baguio-City
