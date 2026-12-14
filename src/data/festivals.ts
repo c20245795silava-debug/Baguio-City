@@ -11,7 +11,7 @@ export const festivals = [
   {
     name: 'Adivay Festival',
     season: 'November 2027 · Exact dates TBA',
-    description: 'A province-wide celebration of Benguet’s culture, agriculture, and the shared identity of its communities.',
+    description: 'A province wide celebration of Benguet’s culture, agriculture, and the shared identity of its communities.',
     location: 'Across Benguet Province; host venues vary.',
     detail: 'Confirm the 2027 schedule and host municipality with local organizers.',
     image: '/images/mines-view-park.jpg',
@@ -20,7 +20,7 @@ export const festivals = [
   {
     name: 'Baguio Arts Month',
     season: 'November 2027 · Program dates TBA',
-    description: 'A city-wide season of exhibitions, performances, and creative exchange led by local arts communities.',
+    description: 'A city wide season of exhibitions, performances, and creative exchange led by local arts communities.',
     location: 'Venues across Baguio City, Benguet.',
     detail: 'Exhibition and performance schedules are announced by local organizers.',
     image: '/images/bencab-museum.jpg',

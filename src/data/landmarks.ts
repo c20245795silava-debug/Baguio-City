@@ -32,7 +32,7 @@ export const landmarks = [
   {
     name: 'Baguio Cathedral',
     category: 'Landmark · Architecture',
-    description: 'The rose-colored Our Lady of the Atonement Cathedral is a landmark above Session Road and a place of worship.',
+    description: 'The rose colored Our Lady of the Atonement Cathedral is a landmark above Session Road and a place of worship.',
     date: 'Completed 1936',
     location: 'Father Carlu Street, Baguio City, Benguet',
     image: '/images/baguio-cathedral.jpg',

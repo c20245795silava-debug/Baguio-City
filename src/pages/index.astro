@@ -6,6 +6,11 @@ import FestivalCard from "../components/FestivalCard.astro";
 import { landmarks } from "../data/landmarks";
 import { festivals } from "../data/festivals";
 
+const pageTitle =
+  "Baguio City, Summer Capital of the Philippines & the Cordilleran Craft Guide";
+const pageDescription =
+  "A thoughtful guide to the highland heritage, landmarks, and festivals of Baguio City, Benguet.";
+
 const featuredLandmarks = landmarks.filter((landmark) =>
   ['Burnham Park', 'Tam-awan Village', 'BenCab Museum', 'Baguio Cathedral'].includes(landmark.name),
 );
@@ -13,8 +18,8 @@ const featuredFestivals = festivals.slice(0, 2);
 ---
 
 <BaseLayout
-  title="Baguio City, Benguet — Summer Capital & Cordilleran Craft Guide"
-  description="A thoughtful guide to the highland heritage, landmarks, and festivals of Baguio City, Benguet."
+  title={pageTitle}
+  description={pageDescription}
 >
   <section class="hero" aria-labelledby="hero-title">
     <div
@@ -24,13 +29,8 @@ const featuredFestivals = festivals.slice(0, 2);
     ></div>
     <div class="hero__content">
       <p class="eyebrow hero__eyebrow">Baguio City · Benguet · Philippines</p>
-      <h1 id="hero-title">
-        The summer capital, told through Cordilleran culture and craft.
-      </h1>
-      <p class="hero__intro">
-        A guide to Baguio’s living Cordilleran culture, traditional craft,
-        pine-scented paths, and celebrations in the clouds.
-      </p>
+      <h1 id="hero-title">{pageTitle}</h1>
+      <p class="hero__intro">{pageDescription}</p>
       <a class="button button--light" href="/landmarks">
         Explore the city <span aria-hidden="true">↗</span>
       </a>
