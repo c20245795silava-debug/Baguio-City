@@ -1,4 +1,8 @@
-import { RESEND_API_KEY, CONTACT_TO_EMAIL } from 'astro:env/server';
+import {
+  RESEND_API_KEY,
+  CONTACT_TO_EMAIL,
+  CONTACT_FROM_EMAIL,
+} from 'astro:env/server';
 import { Resend } from 'resend';
 import type { APIRoute } from 'astro';
 
@@ -51,8 +55,10 @@ export const POST: APIRoute = async ({ request, redirect }) => {
     return redirect('/error', 303);
   }
 
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL) {
-    console.error('Missing RESEND_API_KEY or CONTACT_TO_EMAIL');
+  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
+    console.error(
+      'Missing RESEND_API_KEY, CONTACT_TO_EMAIL, or CONTACT_FROM_EMAIL',
+    );
     return redirect('/error', 303);
   }
 
@@ -63,7 +69,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   try {
     const resend = new Resend(RESEND_API_KEY);
     const { error } = await resend.emails.send({
-      from: 'Silava <onboarding@resend.dev>',
+      from: `Silava <${CONTACT_FROM_EMAIL}>`,
       to: CONTACT_TO_EMAIL,
       replyTo: email,
       subject: 'New website contact message from Silava',
