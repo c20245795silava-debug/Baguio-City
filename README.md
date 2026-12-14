@@ -32,7 +32,7 @@ The Vercel adapter does not support `astro preview`; use `npm run dev` for local
 
 ## Contact form
 
-The form sends email through Resend. Copy `.env.example` to `.env` and set `RESEND_API_KEY` and `CONTACT_TO_EMAIL` to enable delivery. Keep these values private; configure them as encrypted environment variables in the deployment platform as well.
+The contact form sends inquiries through Resend and redirects to `/thanks` after successful delivery. Copy `.env.example` to `.env`, set `RESEND_API_KEY`, and set `CONTACT_TO_EMAIL` to the inbox (such as your Gmail address) that should receive inquiries. Configure both as encrypted environment variables in the deployment platform as well.
 
 ## Deployment
 

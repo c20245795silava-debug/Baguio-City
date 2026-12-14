@@ -6,24 +6,30 @@ import FestivalCard from "../components/FestivalCard.astro";
 import { landmarks } from "../data/landmarks";
 import { festivals } from "../data/festivals";
 
-const featuredLandmarks = landmarks.slice(0, 3);
+const featuredLandmarks = landmarks.filter((landmark) =>
+  ['Burnham Park', 'Tam-awan Village', 'BenCab Museum', 'Baguio Cathedral'].includes(landmark.name),
+);
 const featuredFestivals = festivals.slice(0, 2);
 ---
 
 <BaseLayout
-  title="Baguio City — Summer Capital & Cordilleran Craft Guide"
+  title="Baguio City, Benguet — Summer Capital & Cordilleran Craft Guide"
   description="A thoughtful guide to the highland heritage, landmarks, and festivals of Baguio City, Benguet."
 >
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__image" aria-hidden="true"></div>
+    <div
+      class="hero__image"
+      role="img"
+      aria-label="Welcome to Baguio sign at Burnham Park"
+    ></div>
     <div class="hero__content">
       <p class="eyebrow hero__eyebrow">Baguio City · Benguet · Philippines</p>
       <h1 id="hero-title">
-        The summer capital of the Philippines and their stories.
+        The summer capital, told through Cordilleran culture and craft.
       </h1>
       <p class="hero__intro">
-        A guide to Baguio’s living Cordilleran culture, pine scented paths, and
-        celebrations in the clouds.
+        A guide to Baguio’s living Cordilleran culture, traditional craft,
+        pine-scented paths, and celebrations in the clouds.
       </p>
       <a class="button button--light" href="/landmarks">
         Explore the city <span aria-hidden="true">↗</span>
@@ -69,7 +75,7 @@ const featuredFestivals = festivals.slice(0, 2);
     title="A few ways into Baguio."
     copy="Start with the familiar landmarks, then make time for the creative spaces and quiet corners between them."
   >
-    <div class="card-grid card-grid--three">
+    <div class="card-grid card-grid--two">
       {featuredLandmarks.map((landmark, index) => (
         <LandmarkCard landmark={landmark} index={index + 1} />
       ))}

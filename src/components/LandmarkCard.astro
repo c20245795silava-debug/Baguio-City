@@ -3,6 +3,8 @@ interface Landmark {
   name: string;
   category: string;
   description: string;
+  date: string;
+  location: string;
   image: string;
   imageAlt: string;
   note: string;
@@ -25,6 +27,16 @@ const { landmark, index } = Astro.props;
     <p class="eyebrow">{landmark.category}</p>
     <h3>{landmark.name}</h3>
     <p>{landmark.description}</p>
+    <dl class="landmark-card__details">
+      <div>
+        <dt>Date</dt>
+        <dd>{landmark.date}</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>{landmark.location}</dd>
+      </div>
+    </dl>
     <span class="landmark-card__note">{landmark.note}</span>
   </div>
 </article>

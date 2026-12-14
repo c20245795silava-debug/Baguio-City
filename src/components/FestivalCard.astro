@@ -3,6 +3,7 @@ interface Festival {
   name: string;
   season: string;
   description: string;
+  location: string;
   detail: string;
   image?: string;
   imageAlt?: string;
@@ -30,6 +31,7 @@ const { festival, index } = Astro.props;
     <p class="eyebrow">{festival.season}</p>
     <h3>{festival.name}</h3>
     <p>{festival.description}</p>
+    <p class="festival-card__location"><strong>Location:</strong> {festival.location}</p>
     <span class="festival-card__detail">{festival.detail}</span>
   </div>
 </article>
