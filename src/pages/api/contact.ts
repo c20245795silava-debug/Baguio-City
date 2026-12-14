@@ -19,7 +19,14 @@ const escapeHtml = (value: string) =>
   });
 
 export const POST: APIRoute = async ({ request, redirect }) => {
-  const formData = await request.formData();
+  let formData: FormData;
+
+  try {
+    formData = await request.formData();
+  } catch (error) {
+    console.error('Could not read the visitor inquiry form:', error);
+    return redirect('/error', 303);
+  }
 
   if (formData.get('website')) {
     return redirect('/thanks', 303);

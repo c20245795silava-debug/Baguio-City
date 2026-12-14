@@ -73,6 +73,14 @@ const currentPath = Astro.url.pathname;
     navigation?.classList.toggle("is-open", !expanded);
   });
 
+  navigation?.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      menuToggle?.setAttribute("aria-expanded", "false");
+      menuToggle?.setAttribute("aria-label", "Open navigation");
+      navigation.classList.remove("is-open");
+    });
+  });
+
   themeToggle?.addEventListener("click", () => {
     const isDark = document.documentElement.classList.toggle("dark");
     themeToggle.setAttribute(

@@ -1,4 +1,9 @@
-<form action="/api/contact" method="POST" class="contact-form flex max-w-xl flex-col gap-4">
+<form
+  action="/api/contact"
+  method="POST"
+  class="contact-form flex max-w-xl flex-col gap-4"
+  id="contact-form"
+>
   <div class="form-field">
     <label for="name">Your name</label>
     <input type="text" id="name" name="name" autocomplete="name" required maxlength="100" />
@@ -18,3 +23,21 @@
   <button class="button" type="submit">Send an inquiry <span aria-hidden="true">↗</span></button>
   <p class="form-note">Your message will be sent to the Baguio guide team.</p>
 </form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+
+  form?.addEventListener("submit", () => {
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    form.setAttribute("aria-busy", "true");
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Sending...";
+    }
+  });
+</script>

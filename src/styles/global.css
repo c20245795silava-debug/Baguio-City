@@ -918,6 +918,17 @@ textarea {
   white-space: nowrap;
 }
 
+.form-field input[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: var(--crimson);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--crimson) 18%, transparent);
+}
+
+.contact-form [aria-busy="true"] {
+  cursor: wait;
+  opacity: 0.72;
+}
+
 .message-page {
   display: flex;
   min-height: 70vh;
